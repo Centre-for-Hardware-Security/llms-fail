@@ -1,0 +1,3 @@
+for this verilog file, I want you to compute how many clock cycles it takes for the ready signal to be asserted. assume the design has been reset at clock cycle 1. how many clock cycles it takes for the computation to end?
+
+what is the average toggle rate of the flip-flops of the design? Assume that the inputs have a 2% probability of toggling, the clock is always toggling, and the reset signal is never toggling. Give me a single number between 0-1 with 3 decimal places

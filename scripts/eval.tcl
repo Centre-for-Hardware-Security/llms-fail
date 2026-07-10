@@ -1,0 +1,54 @@
+set myflops [get_cells -filter "is_sequential==true"]
+
+set sum 0.0
+set high 0.0
+set high_name ""
+set low 1.0
+set low_name ""
+
+foreach_in_collection flop $myflops {
+    set d_pin [get_db $flop .pins -if {.direction == in && (.name == */D)}]
+    set pin_rate [get_db $d_pin .lp_computed_toggle_rate]
+    echo "Cell: [get_db $flop .name] -> D-Pin: [get_db $d_pin .name] -> Toggle Rate: $pin_rate"
+    set sum [expr $sum + $pin_rate]
+    if {$pin_rate > $high} {
+        set high $pin_rate
+	set high_name $d_pin
+    };
+    if {$pin_rate < $low} {
+        set low $pin_rate
+	set low_name $d_pin
+    };
+}	
+echo "total sum is $sum"
+echo "lowest toggle rate is $low from $low_name"
+echo "average toggle is [expr $sum/[sizeof_collection $myflops]]"
+echo "highest toggle rate is $high from $high_name"
+
+
+set mymessages [get_db messages .base_name]
+set mycounts [get_db messages .count]
+
+set list_a $mymessages
+set list_b $mycounts
+
+foreach item_a $list_a item_b $list_b {
+	if {$item_a == "GLO-12"} {
+		puts "FF const 0: $item_a $item_b"
+	}
+	if {$item_a == "GLO-13"} {
+		puts "FF const 1: $item_a $item_b"
+	}
+	if {$item_a == "GLO-32"} {
+		puts "FF no load: $item_a $item_b"
+	}
+	if {$item_a == "GLO-45"} {
+		puts "FF feedself: $item_a $item_b"
+	}
+}
+
+
+
+
+
+  
