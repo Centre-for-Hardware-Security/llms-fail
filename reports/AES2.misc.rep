@@ -1,0 +1,8 @@
+number of flops = 2987
+lowest toggle rate is 0.000140333 from pin:aes/core_ready_reg_reg/D
+average toggle is 0.04060186474958151
+highest toggle rate is 0.082179057 from {pin:aes/core_enc_block_block_w1_reg_reg[13]/D}
+FF feedself: GLO-45 0
+FF const 1: GLO-13 0
+FF const 0: GLO-12 1
+FF no load: GLO-32 0
