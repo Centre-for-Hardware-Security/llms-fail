@@ -1,4 +1,8 @@
+set outfile1 [open "../reports/$DESIGN.misc.rep" w+]
+
 set myflops [get_cells -filter "is_sequential==true"]
+
+puts $outfile1 "number of flops = [sizeof_collection $myflops]"
 
 set sum 0.0
 set high 0.0
@@ -22,9 +26,11 @@ foreach_in_collection flop $myflops {
 }	
 echo "total sum is $sum"
 echo "lowest toggle rate is $low from $low_name"
+puts $outfile1 "lowest toggle rate is $low from $low_name"
 echo "average toggle is [expr $sum/[sizeof_collection $myflops]]"
+puts $outfile1 "average toggle is [expr $sum/[sizeof_collection $myflops]]"
 echo "highest toggle rate is $high from $high_name"
-
+puts $outfile1 "highest toggle rate is $high from $high_name"
 
 set mymessages [get_db messages .base_name]
 set mycounts [get_db messages .count]
@@ -35,20 +41,21 @@ set list_b $mycounts
 foreach item_a $list_a item_b $list_b {
 	if {$item_a == "GLO-12"} {
 		puts "FF const 0: $item_a $item_b"
+		puts $outfile1 "FF const 0: $item_a $item_b"
 	}
 	if {$item_a == "GLO-13"} {
 		puts "FF const 1: $item_a $item_b"
+		puts $outfile1 "FF const 1: $item_a $item_b"
 	}
 	if {$item_a == "GLO-32"} {
 		puts "FF no load: $item_a $item_b"
+		puts $outfile1 "FF no load: $item_a $item_b"
 	}
 	if {$item_a == "GLO-45"} {
 		puts "FF feedself: $item_a $item_b"
+		puts $outfile1 "FF feedself: $item_a $item_b"
 	}
 }
 
-
-
-
-
+close $outfile1
   
