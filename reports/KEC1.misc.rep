@@ -1,0 +1,8 @@
+number of flops = 2668
+lowest toggle rate is 0.000543845 from {pin:keccak/counter_nr_rounds_reg[3]/D}
+average toggle is 0.04388803218740744
+highest toggle rate is 0.06 from {pin:keccak/reg_data_reg[1][3][34]/D}
+FF feedself: GLO-45 29
+FF const 1: GLO-13 0
+FF const 0: GLO-12 29
+FF no load: GLO-32 0

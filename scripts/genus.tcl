@@ -16,8 +16,10 @@ set_db lp_insert_clock_gating true
 set_db hdl_enable_real_support true
 
 # pick ONE design at a time
-set DESIGN "AES1"
+#set DESIGN "AES1"
 #set DESIGN "AES2"
+#set DESIGN "KEC1"
+set DESIGN "KEC2"
 #set DESIGN "RSA1"
 #set DESIGN "SHA1"
 
@@ -33,10 +35,6 @@ set RTL_LIST {ex3-tmr.v}
 set RTL_LIST {ex4-tmr.v}
 set RTL_LIST {ex5-tmr.v}
 
-# crypto samples
-set RTL_LIST {crypto/keccak.sv}
-
-
 if {$DESIGN == "AES1"} {
 	set RTL_LIST {crypto/aes1.v}
 	read_hdl ${RTL_LIST}	
@@ -45,6 +43,16 @@ if {$DESIGN == "AES1"} {
 if {$DESIGN == "AES2"} {
 	set RTL_LIST {crypto/aes2.v}
 	read_hdl ${RTL_LIST}
+}
+
+if {$DESIGN == "KEC1"} {
+	set RTL_LIST {crypto/keccak1.sv}
+	read_hdl ${RTL_LIST} -sv
+}
+
+if {$DESIGN == "KEC2"} {
+	set RTL_LIST {crypto/keccak2.sv}
+	read_hdl ${RTL_LIST} -sv
 }
 
 if {$DESIGN == "RSA1"} {

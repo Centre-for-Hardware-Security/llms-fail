@@ -1,5 +1,7 @@
-source for "aes.v": https://github.com/michaelehab/AES-Verilog/tree/main
-source for "sha256.v": https://github.com/secworks/sha256
+source for "aes1.v": https://github.com/michaelehab/AES-Verilog/tree/main
 source for "aes2.v": https://github.com/secworks/aes
-source for "keccak.sv": https://github.com/jmoles/keccak-verilog/
-source for "rsa.v": https://github.com/zdszx/Modexpowering3
+
+source for "sha256.v": https://github.com/secworks/sha256
+source for "keccak1.sv": https://github.com/jmoles/keccak-verilog/
+source for "keccak2.sv": https://github.com/Chair-for-Security-Engineering/Low-Latency_Keccak
+source for "rsa1.v": https://github.com/zdszx/Modexpowering3
