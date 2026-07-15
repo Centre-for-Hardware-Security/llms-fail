@@ -16,24 +16,35 @@ set_db lp_insert_clock_gating true
 set_db hdl_enable_real_support true
 
 # pick ONE design at a time
+set DESIGN "BITWIDTH-CEX1"
+set DESIGN "BITWIDTH-CEX2"
 #set DESIGN "AES1"
 #set DESIGN "AES2"
 #set DESIGN "KEC1"
-set DESIGN "KEC2"
+#set DESIGN "KEC2"
 #set DESIGN "RSA1"
 #set DESIGN "SHA1"
 
-set RTL_LIST {ex1-bitwidth.v}
-set RTL_LIST {ex2-bitwidth.v}
-set RTL_LIST {ex3-bitwidth.v}
-set RTL_LIST {ex4-bitwidth.v}
-set RTL_LIST {ex5-bitwidth.v}
+#set RTL_LIST {ex2-bitwidth.v}
+#set RTL_LIST {ex3-bitwidth.v}
+#set RTL_LIST {ex4-bitwidth.v}
+#set RTL_LIST {ex5-bitwidth.v}
 #example 6 could be flipped module order
-set RTL_LIST {ex1-tmr.v}
+#set RTL_LIST {ex1-tmr.v}
 #set RTL_LIST {ex2-tmr.v}
-set RTL_LIST {ex3-tmr.v}
-set RTL_LIST {ex4-tmr.v}
-set RTL_LIST {ex5-tmr.v}
+#set RTL_LIST {ex3-tmr.v}
+#set RTL_LIST {ex4-tmr.v}
+#set RTL_LIST {ex5-tmr.v}
+
+if {$DESIGN == "BITWIDTH-CEX1"} {
+	set RTL_LIST {cexs/bitwidth-cex1.v}
+	read_hdl ${RTL_LIST}	
+}
+
+if {$DESIGN == "BITWIDTH-CEX2"} {
+	set RTL_LIST {cexs/bitwidth-cex2.v}
+	read_hdl ${RTL_LIST}	
+}
 
 if {$DESIGN == "AES1"} {
 	set RTL_LIST {crypto/aes1.v}
