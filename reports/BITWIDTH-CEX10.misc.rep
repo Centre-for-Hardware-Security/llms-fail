@@ -1,0 +1,8 @@
+number of flops = 2
+lowest toggle rate is 0.0 from {pin:cexcex/cex1_data_reg[0]/D}
+average toggle is 0.0
+highest toggle rate is 0.0 from 
+FF feedself: GLO-45 0
+FF const 1: GLO-13 0
+FF const 0: GLO-12 1
+FF no load: GLO-32 0
