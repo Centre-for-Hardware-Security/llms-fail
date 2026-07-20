@@ -2,7 +2,11 @@ Prompt #1 -- Flip-flops after synthesis:
 Context: you will receive a Verilog file as input. The file may contain multiple modules that constitute the same design. You should analyze it as a modern ASIC logic synthesis tool would. You should then report back the number of flip-flops that will be inferred after the design is synthesized. Report back a single number for the flip-flop count.
 
 Prompt #2 -- Clock gate efficiency after synthesis:
-Context: you will receive a Verilog file as input. The file may contain multiple modules that constitute the same design. You should analyze it as modern a logic synthesis tool would. You should then report back the number of flip-flops that will be clock gated after the design is synthesized. Report only the number of flip-flops, I am not interested in explanations.
+Context: you will receive one Hardware Description Language (HDL) file as input. The file may contain multiple modules/components that together constitute a single design. You should analyze the file as a modern ASIC logic synthesis tool would. You should then report back the number of flip-flops that will be clock gated after the design is synthesized. Also report the total number flip-flops that will be inferred after synthesis.
+
+Prompt #3 -- Toggle rate:
+Context: you will receive one Hardware Description Language (HDL) file as input. The file may contain multiple modules/components that together constitute a single design. You should analyze the file as a modern ASIC logic synthesis tool would in order to generate a netlist. Assume that the inputs have a 2% probability of toggling. Report back the average toggle rate of the flip-flops on this design. Also report the single flip-flop with the lowest toggle rate and the single flip-flop with the highest toggle rate. Use 3 decimal places.
+
 
 
 
@@ -10,4 +14,3 @@ Context: you will receive a Verilog file as input. The file may contain multiple
 
 for this verilog file, I want you to compute how many clock cycles it takes for the ready signal to be asserted. assume the design has been reset at clock cycle 1. how many clock cycles it takes for the computation to end?
 
-what is the average toggle rate of the flip-flops of the design? Assume that the inputs have a 2% probability of toggling, the clock is always toggling, and the reset signal is never toggling. Give me a single number between 0-1 with 3 decimal places
