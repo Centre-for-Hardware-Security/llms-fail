@@ -1,0 +1,8 @@
+number of flops = 4140
+lowest toggle rate is 0.0 from pin:top/modExp_start_reg/D
+average toggle is 0.0029988360567633357
+highest toggle rate is 0.042025307 from {pin:top/state_reg[0]/D}
+FF feedself: GLO-45 6
+FF const 1: GLO-13 1
+FF const 0: GLO-12 606
+FF no load: GLO-32 0

@@ -14,21 +14,24 @@ set_db lef_library "$LEF_LIST"
 set_db lp_insert_clock_gating true
 
 # pick ONE design at a time
-set DESIGN "BITWIDTH-CEX1"
-set DESIGN "BITWIDTH-CEX2"
-set DESIGN "BITWIDTH-CEX3"
-set DESIGN "BITWIDTH-CEX4"
-set DESIGN "BITWIDTH-CEX5"
-set DESIGN "BITWIDTH-CEX6"
-set DESIGN "BITWIDTH-CEX7"
-set DESIGN "BITWIDTH-CEX8"
-set DESIGN "BITWIDTH-CEX9"
-set DESIGN "BITWIDTH-CEX10"
+#set DESIGN "BITWIDTH-CEX1"
+#set DESIGN "BITWIDTH-CEX2"
+#set DESIGN "BITWIDTH-CEX3"
+#set DESIGN "BITWIDTH-CEX4"
+#set DESIGN "BITWIDTH-CEX5"
+#set DESIGN "BITWIDTH-CEX6"
+#set DESIGN "BITWIDTH-CEX7"
+#set DESIGN "BITWIDTH-CEX8"
+#set DESIGN "BITWIDTH-CEX9"
+#set DESIGN "BITWIDTH-CEX10"
+#set DESIGN "DEAD-CEX1"
+#set DESIGN "DEAD-CEX2"
 #set DESIGN "AES1"
 #set DESIGN "AES2"
 #set DESIGN "KEC1"
 #set DESIGN "KEC2"
 #set DESIGN "RSA1"
+set DESIGN "RSA2"
 #set DESIGN "SHA1"
 
 #set RTL_LIST {ex1-tmr.v}
@@ -84,7 +87,17 @@ if {$DESIGN == "BITWIDTH-CEX9"} {
 
 if {$DESIGN == "BITWIDTH-CEX10"} {
 	set RTL_LIST {cexs/bitwidth-cex10.v}
-	read_hdl ${RTL_LIST}	
+	read_hdl ${RTL_LIST}
+}
+
+if {$DESIGN == "DEAD-CEX1"} {
+	set RTL_LIST {cexs/deadcode-cex1.v}
+	read_hdl ${RTL_LIST}
+}
+
+if {$DESIGN == "DEAD-CEX2"} {
+	set RTL_LIST {cexs/deadcode-cex2.v}
+	read_hdl ${RTL_LIST}
 }
 
 if {$DESIGN == "AES1"} {
@@ -114,6 +127,11 @@ if {$DESIGN == "RSA1"} {
 	set RTL_LIST_VHDL {crypto/rsa1.vhd}
 	read_hdl ${RTL_LIST} -sv	
 	read_hdl ${RTL_LIST_VHDL} -language vhdl
+}
+
+if {$DESIGN == "RSA2"} {
+	set RTL_LIST {crypto/rsa2.v}
+	read_hdl ${RTL_LIST}	
 }
 
 if {$DESIGN == "SHA1"} {
