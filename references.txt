@@ -5,3 +5,4 @@ source for "sha256.v": https://github.com/secworks/sha256
 source for "keccak1.sv": https://github.com/jmoles/keccak-verilog/
 source for "keccak2.sv": https://github.com/Chair-for-Security-Engineering/Low-Latency_Keccak
 source for "rsa1.v": https://github.com/zdszx/Modexpowering3
+source for "rsa2.v": https://link.springer.com/article/10.1007/s41635-019-00080-y
