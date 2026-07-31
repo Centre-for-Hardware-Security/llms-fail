@@ -1,8 +1,7 @@
 set outfile1 [open "../reports/$DESIGN.misc.rep" w+]
 
-set myflops [get_cells -filter "is_sequential==true"]
-
-puts $outfile1 "number of flops = [sizeof_collection $myflops]"
+set myflops [get_cells -hierarchical -filter "is_sequential==true"]
+puts $outfile1 "number of seqHcells = [sizeof_collection $myflops]"
 
 set sum 0.0
 set high 0.0
@@ -12,6 +11,7 @@ set low_name ""
 
 foreach_in_collection flop $myflops {
     set d_pin [get_db $flop .pins -if {.direction == in && (.name == */D)}]
+    if {$d_pin == ""} continue; # this is important to get rid of CG cells that appear in $myflops
     set pin_rate [get_db $d_pin .lp_computed_toggle_rate]
     echo "Cell: [get_db $flop .name] -> D-Pin: [get_db $d_pin .name] -> Toggle Rate: $pin_rate"
     set sum [expr $sum + $pin_rate]
