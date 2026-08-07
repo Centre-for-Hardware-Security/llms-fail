@@ -26,13 +26,14 @@ set_db lp_insert_clock_gating true
 #set DESIGN "BITWIDTH-CEX10"
 #set DESIGN "DEAD-CEX1"
 #set DESIGN "DEAD-CEX2"
-#set DESIGN "AES1"
+set DESIGN "AES1"
 #set DESIGN "AES2"
 #set DESIGN "KEC1"
 #set DESIGN "KEC2"
 #set DESIGN "RSA1"
-set DESIGN "RSA2"
+#set DESIGN "RSA2"
 #set DESIGN "SHA1"
+#set DESIGN "SHA2"
 
 #set RTL_LIST {ex1-tmr.v}
 #set RTL_LIST {ex2-tmr.v}
@@ -137,6 +138,11 @@ if {$DESIGN == "RSA2"} {
 if {$DESIGN == "SHA1"} {
 	set RTL_LIST {crypto/sha256.v}
 	read_hdl ${RTL_LIST}
+}
+
+if {$DESIGN == "SHA2"} {
+	set RTL_LIST {crypto/sha256.vhd}
+	read_hdl ${RTL_LIST} -language vhdl
 }
 
 elaborate

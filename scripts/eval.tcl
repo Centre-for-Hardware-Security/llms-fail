@@ -51,9 +51,18 @@ foreach item_a $list_a item_b $list_b {
 		puts "FF no load: $item_a $item_b"
 		puts $outfile1 "FF no load: $item_a $item_b"
 	}
+	if {$item_a == "GLO-40"} {
+		puts "Comb duplicate: $item_a $item_b"
+		puts $outfile1 "Comb duplicate: $item_a $item_b"
+	}
 	if {$item_a == "GLO-45"} {
 		puts "FF feedself: $item_a $item_b"
 		puts $outfile1 "FF feedself: $item_a $item_b"
+	}
+	if {$item_a == "CDFG-508"} {
+		puts "Unused register: $item_a $item_b"
+		puts $outfile1 "Unused register
+		: $item_a $item_b"
 	}
 }
 
