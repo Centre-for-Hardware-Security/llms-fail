@@ -8,29 +8,41 @@ set high 0.0
 set high_name ""
 set low 1.0
 set low_name ""
+set flop_count 0
 
 foreach_in_collection flop $myflops {
-    set d_pin [get_db $flop .pins -if {.direction == in && (.name == */D)}]
-    if {$d_pin == ""} continue; # this is important to get rid of CG cells that appear in $myflops
-    set pin_rate [get_db $d_pin .lp_computed_toggle_rate]
-    echo "Cell: [get_db $flop .name] -> D-Pin: [get_db $d_pin .name] -> Toggle Rate: $pin_rate"
-    set sum [expr $sum + $pin_rate]
-    if {$pin_rate > $high} {
-        set high $pin_rate
-	set high_name $d_pin
-    };
-    if {$pin_rate < $low} {
-        set low $pin_rate
-	set low_name $d_pin
-    };
+	set q_pin [get_db $flop .pins -if {.direction == out && (.name == */QN)}]
+    
+	if {$q_pin == ""} {
+		set q_pin [get_db $flop .pins -if {.direction == out && (.name == */Q)}]
+		if {$q_pin == ""} { 
+	    		continue; # this is important to get rid of CG cells that appear in $myflops
+		}
+	}
+
+	set flop_count [expr $flop_count + 1]
+	#set pin_rate [get_db $d_pin .lp_computed_toggle_rate]
+	#echo "Cell: [get_db $flop .name] -> D-Pin: [get_db $d_pin .name] -> Toggle Rate: $pin_rate"
+
+	set pin_rate [get_db $q_pin .lp_computed_toggle_rate]
+	echo "Cell: [get_db $flop .name] -> Q-Pin: [get_db $q_pin .name] -> Toggle Rate: $pin_rate"
+	set sum [expr $sum + $pin_rate]
+	if {$pin_rate > $high} {
+		set high $pin_rate
+		set high_name $q_pin
+	};
+	if {$pin_rate < $low} {
+		set low $pin_rate
+		set low_name $q_pin
+	};
 }	
 echo "total sum is $sum"
-echo "lowest toggle rate is $low from $low_name"
-puts $outfile1 "lowest toggle rate is $low from $low_name"
-echo "average toggle is [expr $sum/[sizeof_collection $myflops]]"
-puts $outfile1 "average toggle is [expr $sum/[sizeof_collection $myflops]]"
-echo "highest toggle rate is $high from $high_name"
-puts $outfile1 "highest toggle rate is $high from $high_name"
+echo "lowest toggle rate is [expr $low*100] from $low_name"
+puts $outfile1 "lowest toggle rate is [expr $low*100] from $low_name"
+echo "average toggle is [expr 100*$sum/$flop_count]"
+puts $outfile1 "average toggle is [expr 100*$sum/$flop_count]"
+echo "highest toggle rate is [expr 100*$high] from $high_name"
+puts $outfile1 "highest toggle rate is [expr 100*$high] from $high_name"
 
 set mymessages [get_db messages .base_name]
 set mycounts [get_db messages .count]
