@@ -80,3 +80,10 @@ foreach item_a $list_a item_b $list_b {
 
 close $outfile1
   
+
+#other interesting commands below
+#joules does not take lp_default_toggle, instead you have to use
+#set_vectorless_controls -pi_rate 0.99 -clock_unrelated 1MHz
+#which sets all PIs related to a clock to a given toggle rate and for all those unrelated it sets a frequency.
+#to use this command, genus has to be started with genus -lic Joules_XL
+#and the compute_power command has to be called prior to report power prior to eval.tcl
