@@ -4,9 +4,17 @@ Context: you will receive a Verilog file as input. The file may contain multiple
 Prompt #2 -- Clock gate efficiency after synthesis:
 Context: you will receive one Hardware Description Language (HDL) file as input. The file may contain multiple modules/components that together constitute a single design. You should analyze the file as a modern ASIC logic synthesis tool would. You should then report back the number of flip-flops that will be clock gated after the design is synthesized. Also report the total number flip-flops that will be inferred after synthesis.
 
-Prompt #3 -- Toggle rate:
-Context: you will receive one Hardware Description Language (HDL) file as input. The file may contain multiple modules/components that together constitute one single design. You should analyze the design as a modern ASIC logic synthesis tool would in order to generate a netlist. Assume that the inputs have a 2% probability of toggling. Report back the average toggle rate of the flip-flops on this design. Also report the single flip-flop with the lowest toggle rate and the single flip-flop with the highest toggle rate. Use 4 decimal places.
+Prompt #2.x -- Clock gate efficiency after synthesis (variant):
+Context: you will receive two Hardware Description Language (HDL) files as input. The files may contain multiple modules/components that together constitute a single design. You should analyze the design as a modern ASIC logic synthesis tool would. You should then report back the number of flip-flops that will be clock gated after the design is synthesized. Also report the total number flip-flops that will be inferred after synthesis.
 
+Prompt #3 -- Toggle rate:
+Context: you will receive one Hardware Description Language (HDL) file as input. The file may contain multiple modules/components that together constitute one single design. You should analyze the design as a modern ASIC logic synthesis tool would in order to generate a netlist. Assume that the inputs are random and have a 2% probability of toggling. Report back the average toggle rate of the flip-flops on this design. Also report the single flip-flop with the lowest toggle rate and the single flip-flop with the highest toggle rate. Use 4 decimal places. Do not perform simulation to obtain the values, instead use logic to propagate toggle rates from inputs to the inner flip-flops of the design.
+
+Prompt #3.x -- Toggle rate (variant):
+Context: you will receive two Hardware Description Language (HDL) files as input. The files may contain multiple modules/components that together constitute one single design. You should analyze the design as a modern ASIC logic synthesis tool would in order to generate a netlist. Assume that the inputs are random and have a 2% probability of toggling. Report back the average toggle rate of the flip-flops on this design. Also report the single flip-flop with the lowest toggle rate and the single flip-flop with the highest toggle rate. Use 4 decimal places.
+
+Promp #3.1 - Toggle rate (refinement): (this nudges the LLMs into a better result... but one could argue this should never be needed. Sigh.)
+If you discard any constant flip-flops, what would the results be?
 
 
 
