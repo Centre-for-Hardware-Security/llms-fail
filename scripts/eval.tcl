@@ -78,6 +78,8 @@ foreach item_a $list_a item_b $list_b {
 	}
 }
 
+source "../scripts/reset_eval.tcl"
+
 close $outfile1
   
 
