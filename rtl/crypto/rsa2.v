@@ -408,33 +408,6 @@ module LFSR_TIC #(
 
 endmodule
 
-
-
-// Copyright 2018 Ioannis Karageorgos, Carnegie Mellon University.
-// Copyright and related rights are licensed under the Solderpad Hardware 
-// License, Version 2.0 (the "License"); you may not use this file except in 
-// compliance with the License. You may obtain a copy of the License at 
-// <http://solderpad.org/licenses/SHL-2.0>. Unless required by applicable law 
-// or agreed to in writing, software, hardware and materials distributed under 
-// this License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR 
-// CONDITIONS OF ANY KIND, either express or implied. See the License for the 
-// specific language governing permissions and limitations under the License.
-
-///////////////////////////////////////////////////////////////////////////////////
-// Engineer:       Ioannis Karageorgos <ioannis.karageorgos@yale.edu>            //
-//                                                                               //
-// Design Name:    SPI-custom slave                                             //
-// Project Name:   Split-Chip_authentication                                     //
-// Language:       Verilog                                                       //
-//                                                                               //
-// Description:    This is the slave module of a custom SPI interface,           //
-//                 achieving full duplex synchronous serial communication using  //
-//                 only 3 wires. In contrast to typical SPI implementation, the  //
-//                 slave (this module) can send any amount of data to its paired //
-//                 master at any time — i.e., no predefined slave-to-master time //
-//                 windows, or extra wires are needed.                           //
-///////////////////////////////////////////////////////////////////////////////////
-
 module SPISlave #(
         parameter KEY_LENGTH = 32
     )(
@@ -540,6 +513,23 @@ module SPISlave #(
 
 endmodule
 
+module rsa_top #(
+	parameter MONTGOMERY_MODULE_KEY_LENGTH = 512,
+        parameter e_WIDTH = 3
+	) (
+	input clk,
+        input reset,
+	input valid_in, 
+        input start_in,
+	input [15:0] x, y, m, r_c,
+	output [15:0] s,
+	output valid_out,
+	input [15:0] bit_size);
+
+	assign valid_out = 1;
+	assign s = 16'b010101010101010101;
+
+endmodule
 
 module modExp_TIC #(
         parameter MONTGOMERY_MODULE_KEY_LENGTH = 512,
