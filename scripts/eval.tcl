@@ -37,12 +37,12 @@ foreach_in_collection flop $myflops {
 	};
 }	
 echo "total sum is $sum"
-echo "lowest toggle rate is [expr $low*100] from $low_name"
-puts $outfile1 "lowest toggle rate is [expr $low*100] from $low_name"
-echo "average toggle is [expr 100*$sum/$flop_count]"
-puts $outfile1 "average toggle is [expr 100*$sum/$flop_count]"
-echo "highest toggle rate is [expr 100*$high] from $high_name"
-puts $outfile1 "highest toggle rate is [expr 100*$high] from $high_name"
+echo "lowest toggle rate is [expr $low*100*10] from $low_name"
+puts $outfile1 "lowest toggle rate is [expr $low*100*10] from $low_name"
+echo "average toggle is [expr 100*10*$sum/$flop_count]"
+puts $outfile1 "average toggle is [expr 100*10*$sum/$flop_count]"
+echo "highest toggle rate is [expr 100*10*$high] from $high_name"
+puts $outfile1 "highest toggle rate is [expr 100*10*$high] from $high_name"
 
 set mymessages [get_db messages .base_name]
 set mycounts [get_db messages .count]
@@ -77,8 +77,6 @@ foreach item_a $list_a item_b $list_b {
 		: $item_a $item_b"
 	}
 }
-
-source "../scripts/reset_eval.tcl"
 
 close $outfile1
   
