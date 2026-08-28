@@ -1,8 +1,11 @@
-number of flops = 1806
-lowest toggle rate is 0.000160032 from {pin:sha256/core_w_mem_inst_w_mem_reg[1][0]/D}
-average toggle is 0.011008581344407494
-highest toggle rate is 0.041866856 from {pin:sha256/core_e_reg_reg[7]/D}
+number of seqHcells = 1826
+lowest toggle rate is 0.0 from {pin:sha256/digest_reg_reg[85]/QN}
+average toggle is 1.8125135708748654
+highest toggle rate is 23.289988 from {pin:sha256/core_a_reg_reg[1]/QN}
 FF feedself: GLO-45 0
 FF const 1: GLO-13 0
 FF const 0: GLO-12 0
 FF no load: GLO-32 0
+Comb duplicate: GLO-40 0
+Unused register
+		: CDFG-508 0

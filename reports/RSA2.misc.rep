@@ -1,8 +1,11 @@
-number of seqHcells = 6848
-lowest toggle rate is 0.0 from {pin:top/modExp_TIC/montgomery_r_c_state_reg[1]/D}
-average toggle is 0.004300668743866929
-highest toggle rate is 0.042025307 from {pin:top/state_reg[0]/D}
-FF feedself: GLO-45 6
+number of seqHcells = 2669
+lowest toggle rate is 0.0 from pin:top/modExp_start_reg/QN
+average toggle is 4.291150985338392
+highest toggle rate is 30.897716 from {pin:top/challengeGen_LFSR_TIC_out_tmp_reg[0]/QN}
+FF feedself: GLO-45 517
 FF const 1: GLO-13 1
-FF const 0: GLO-12 606
+FF const 0: GLO-12 1102
 FF no load: GLO-32 0
+Comb duplicate: GLO-40 0
+Unused register
+		: CDFG-508 6

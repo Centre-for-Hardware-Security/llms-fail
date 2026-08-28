@@ -1,8 +1,11 @@
-number of flops = 2987
-lowest toggle rate is 0.000140333 from pin:aes/core_ready_reg_reg/D
-average toggle is 0.04060186474958151
-highest toggle rate is 0.082179057 from {pin:aes/core_enc_block_block_w1_reg_reg[13]/D}
+number of seqHcells = 3031
+lowest toggle rate is 0.059999 from {pin:aes/core_keymem_key_mem_reg[7][0]/QN}
+average toggle is 7.542859676264002
+highest toggle rate is 48.89 from {pin:aes/core_dec_block_block_w0_reg_reg[0]/QN}
 FF feedself: GLO-45 0
 FF const 1: GLO-13 0
 FF const 0: GLO-12 1
 FF no load: GLO-32 0
+Comb duplicate: GLO-40 7
+Unused register
+		: CDFG-508 0

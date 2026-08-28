@@ -1,8 +1,11 @@
-number of flops = 809
-lowest toggle rate is 0.009480714 from pin:keccak_top/KECCAK_CONTROL_RoundCountLastxDP_reg/D
-average toggle is 0.09910289708652623
-highest toggle rate is 0.1 from {pin:keccak_top/all_mux_linear[0].MUX_theta_state_inst_StatexDP_reg[144]/D}
+number of seqHcells = 810
+lowest toggle rate is 4.7046600000000005 from pin:keccak_top/KECCAK_CONTROL_RoundCountLastxDP_reg/QN
+average toggle is 12.836552394313964
+highest toggle rate is 17.802177999999998 from {pin:keccak_top/all_mux_linear[0].MUX_theta_state_inst_StatexDP_reg[109]/QN}
 FF feedself: GLO-45 0
 FF const 1: GLO-13 0
 FF const 0: GLO-12 0
 FF no load: GLO-32 0
+Comb duplicate: GLO-40 0
+Unused register
+		: CDFG-508 0

@@ -1,8 +1,11 @@
-number of flops = 31
-lowest toggle rate is 0.025 from {pin:cex/sum_reg[1]/D}
-average toggle is 0.046754031322580644
-highest toggle rate is 0.049999998 from {pin:cex/sum_reg[29]/D}
+number of seqHcells = 31
+lowest toggle rate is 2.5 from {pin:cex/sum_reg[1]/Q}
+average toggle is 4.675403132258064
+highest toggle rate is 4.999999799999999 from {pin:cex/sum_reg[29]/Q}
 FF feedself: GLO-45 0
 FF const 1: GLO-13 0
 FF const 0: GLO-12 0
 FF no load: GLO-32 0
+Comb duplicate: GLO-40 0
+Unused register
+		: CDFG-508 0

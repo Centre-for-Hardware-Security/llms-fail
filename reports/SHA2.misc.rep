@@ -1,7 +1,7 @@
 number of seqHcells = 3204
-lowest toggle rate is 0.012906392 from {pin:sha_256_core/HASH_02_COUNTER_reg[0]/D}
-average toggle is 0.03810509421285859
-highest toggle rate is 0.064084207 from {pin:sha_256_core/CURRENT_STATE_reg[0]/D}
+lowest toggle rate is 0.0 from {pin:sha_256_core/HASH_02_COUNTER_reg[7]/QN}
+average toggle is 0.8683551039975006
+highest toggle rate is 36.130147 from {pin:sha_256_core/CURRENT_STATE_reg[0]/QN}
 FF feedself: GLO-45 0
 FF const 1: GLO-13 0
 FF const 0: GLO-12 0
