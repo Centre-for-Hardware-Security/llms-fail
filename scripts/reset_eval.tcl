@@ -1,29 +1,46 @@
 # Reset evaluation TCL script for Cadence Genus
 # Evaluates flip-flops by reset mechanism: Async Res / Sync Res / NoReset / Total FF count
 
-set all_ffs [get_db [all_registers -edge_triggered]]
-set async_ffs [get_db $all_ffs -if {.is_async_resettable == true}]
-set sync_ffs [get_db $all_ffs -if {.is_sync_resettable == true}]
-set no_rst_ffs [get_db $all_ffs -if {.is_async_resettable == false && .is_sync_resettable == false}]
+proc report_flop_types {} {
+    # Diagnostic: show which lib cells fall into each bucket
+    set lc_async [get_lib_cells -quiet -filter {is_sequential == true && async_clear_pins != ""}]
+    set lc_sync  [get_lib_cells -quiet -filter {is_sequential == true && sync_clear_pins != "" && async_clear_pins == ""}]
+    set lc_plain [get_lib_cells -quiet -filter {is_sequential == true && sync_clear_pins == "" && async_clear_pins == ""}]
 
-set async_cnt [llength $async_ffs]
-set sync_cnt [llength $sync_ffs]
-set norst_cnt [llength $no_rst_ffs]
-set total_cnt [llength $all_ffs]
+    puts "\n-- Lib cells per category --"
+    puts "  async: [get_db $lc_async .full_name]"
+    puts "  sync : [get_db $lc_sync  .full_name]"
+    puts "  plain: [get_db $lc_plain .full_name]"
 
-puts "=================================================="
-puts "Reset Evaluation Results:"
-puts "Async Res:  $async_cnt"
-puts "Sync Res:   $sync_cnt"
-puts "No Reset:   $norst_cnt"
-puts "Total FFs:  $total_cnt"
-puts "Formatted:  ${async_cnt}/${sync_cnt}/${norst_cnt}/${total_cnt}"
-puts "=================================================="
+    set cnt_async 0
+    set cnt_sync  0
+    set cnt_plain 0
 
-if {[info exists outfile1]} {
-    puts $outfile1 "Async Res: $async_cnt"
-    puts $outfile1 "Sync Res: $sync_cnt"
-    puts $outfile1 "No Reset: $norst_cnt"
-    puts $outfile1 "Total FFs: $total_cnt"
-    puts $outfile1 "Reset Summary (Async/Sync/NoReset/Total): ${async_cnt}/${sync_cnt}/${norst_cnt}/${total_cnt}"
+    # For each mapped sequential instance, query the lib_cell object directly
+    # and check its async_clear_pins / sync_clear_pins attributes.
+    foreach_in_collection cell [get_cells -hierarchical -filter {is_sequential == true}] {
+        set lc         [get_db $cell .lib_cell]
+        set async_pins [get_db $lc .async_clear_pins]
+        set sync_pins  [get_db $lc .sync_clear_pins]
+
+        if {$async_pins ne ""} {
+            incr cnt_async
+        } elseif {$sync_pins ne ""} {
+            incr cnt_sync
+        } else {
+            incr cnt_plain
+        }
+    }
+
+    set total [expr {$cnt_async + $cnt_sync + $cnt_plain}]
+    puts "\n============================================"
+    puts " Flop-type report"
+    puts "--------------------------------------------"
+    puts [format "  Async reset FFs : %d" $cnt_async]
+    puts [format "  Sync reset FFs  : %d" $cnt_sync]
+    puts [format "  Plain FFs       : %d" $cnt_plain]
+    puts "--------------------------------------------"
+    puts [format "  Total seq cells : %d" $total]
+    puts "============================================\n"
 }
+
