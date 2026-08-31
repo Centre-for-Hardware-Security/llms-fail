@@ -1,7 +1,7 @@
 # llms-fail
 This repository contains all the files necessary to reproduce the results of "When LLMs Fail: RTL Interpretation and Logic Synthesis Reasoning".
 
-The "API folder contains scripts used to promp the OpenAI models, referred in the paper as GPTdagger and GPTstar.
+The "API" folder contains scripts used to promp the OpenAI models, referred in the paper as GPTdagger and GPTstar.
 
 The "netlists" folder contains the synthesized netlists for the counterexamples and the larger cryptocores.
 
