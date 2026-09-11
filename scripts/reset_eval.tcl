@@ -28,7 +28,10 @@ proc report_flop_types {} {
         } elseif {$sync_pins ne ""} {
             incr cnt_sync
         } else {
-            incr cnt_plain
+	    if {$lc != "lib_cell:default_emulate_libset_max/asap7sc7p5t_SEQ_LVT_TT_nldm_220123/ICGx1_ASAP7_75t_L"} {
+                incr cnt_plain
+		echo $lc
+	    }	    
         }
     }
 
